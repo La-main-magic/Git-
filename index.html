@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>Oral IB — Français</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: rgba(20, 27, 45, .82);
+      --line: rgba(255,255,255,.09);
+      --muted: #929bb2;
+      --white: #f7f8ff;
+      --blue: #7c8cff;
+      --cyan: #54d6e8;
+      --green: #70e0b2;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(22px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(92,111,255,.22), transparent 38%),
+        radial-gradient(ellipse at 100% 48%, rgba(40,195,213,.12), transparent 34%),
+        linear-gradient(160deg, #0b1020 0%, #080c16 60%, #0b1220 100%);
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    .app { width: 100%; max-width: 430px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 8px 2px 27px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, #8190ff, #4c5bd3);
+      box-shadow: 0 8px 26px rgba(91,108,255,.28);
+      font-size: 20px;
+    }
+    .brand-title { font-size: 15px; font-weight: 750; letter-spacing: .09em; }
+    .brand-sub { margin-top: 3px; color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+    .live-pill {
+      border: 1px solid rgba(112,224,178,.22);
+      color: var(--green); background: rgba(112,224,178,.08);
+      border-radius: 99px; padding: 7px 11px; font-size: 10px;
+      font-weight: 750; letter-spacing: .12em;
+    }
+    .section-heading { text-align: center; margin: 0 0 20px; }
+    .eyebrow { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .23em; text-transform: uppercase; }
+    h1 {
+      margin: 9px 0 0; font-size: clamp(29px, 8vw, 37px);
+      letter-spacing: -.055em; line-height: 1.08; font-weight: 800;
+    }
+    .section-number {
+      display: inline-flex; align-items: center; gap: 7px;
+      margin-top: 12px; padding: 7px 12px; border-radius: 99px;
+      background: rgba(124,140,255,.12); border: 1px solid rgba(124,140,255,.2);
+      color: #b9c2ff; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    }
+    .timer-card {
+      position: relative; overflow: hidden; isolation: isolate;
+      border: 1px solid var(--line); border-radius: 27px;
+      background: linear-gradient(145deg, rgba(25,34,57,.94), rgba(15,21,36,.92));
+      padding: 22px 21px 20px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035);
+      margin-bottom: 15px;
+    }
+    .timer-card::before {
+      content: ""; position: absolute; z-index: -1; width: 190px; height: 190px;
+      right: -90px; top: -115px; border-radius: 50%;
+      background: var(--glow); filter: blur(42px); opacity: .22;
+    }
+    .timer-card.total { --glow: #6477ff; }
+    .timer-card.section { --glow: #43c9dc; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .card-label { color: #a7b0c6; font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+    .card-icon {
+      width: 31px; height: 31px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 10px;
+      color: #c6ceff; background: rgba(255,255,255,.035); font-size: 15px;
+    }
+    .time {
+      margin: 16px 0 13px; text-align: center;
+      font-size: clamp(61px, 17vw, 78px); font-weight: 750;
+      letter-spacing: -.075em; line-height: 1;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+      text-shadow: 0 0 30px rgba(124,140,255,.12);
+    }
+    .section .time { color: #a9f1f4; text-shadow: 0 0 30px rgba(84,214,232,.13); }
+    .progress-track { height: 5px; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,.08); }
+    .progress-fill {
+      height: 100%; width: 100%; border-radius: inherit;
+      background: linear-gradient(90deg, #7182ff, #a5adff);
+      transition: width .15s linear;
+    }
+    .section .progress-fill { background: linear-gradient(90deg, #36bccc, #8ce8e9); }
+    .timer-foot { display: flex; justify-content: space-between; margin-top: 10px; color: #8993aa; font-size: 10px; }
+    .controls { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-top: 21px; }
+    button {
+      appearance: none; border: 0; min-height: 54px; border-radius: 17px;
+      font: inherit; font-size: 14px; font-weight: 750; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      transition: transform .15s ease, filter .15s ease, opacity .15s ease;
+    }
+    button:active { transform: scale(.97); filter: brightness(1.12); }
+    button:focus-visible { outline: 2px solid #a9b3ff; outline-offset: 3px; }
+    .start-btn {
+      color: #fff; background: linear-gradient(135deg, #7888ff, #5868e6);
+      box-shadow: 0 9px 25px rgba(91,108,255,.25);
+    }
+    .next-btn {
+      color: #dce1f6; background: rgba(255,255,255,.065);
+      border: 1px solid var(--line);
+    }
+    .reset-btn {
+      grid-column: 1 / -1; min-height: 45px; color: #9da7bd;
+      background: transparent; border: 1px solid rgba(255,255,255,.075);
+      font-size: 12px;
+    }
+    .footer { text-align: center; color: #67728b; font-size: 10px; margin-top: 19px; letter-spacing: .07em; }
+    .running-dot {
+      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green); margin-right: 6px; vertical-align: 1px;
+      box-shadow: 0 0 10px rgba(112,224,178,.6);
+    }
+    .finished .time { color: #70e0b2; }
+    @media (max-height: 740px) {
+      body { padding-top: max(12px, env(safe-area-inset-top)); }
+      .topbar { margin-bottom: 17px; }
+      .section-heading { margin-bottom: 14px; }
+      .timer-card { padding: 17px 18px 16px; margin-bottom: 11px; }
+      .time { margin: 12px 0; font-size: clamp(54px, 15vw, 68px); }
+      .controls { margin-top: 15px; }
+      button { min-height: 49px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">◷</div>
+        <div>
+          <div class="brand-title">ORAL IB</div>
+          <div class="brand-sub">FRANÇAIS · SESSION</div>
+        </div>
+      </div>
+      <div class="live-pill">10 MINUTES</div>
+    </header>
+
+    <section class="section-heading" aria-live="polite">
+      <div class="eyebrow">Tu es actuellement dans</div>
+      <h1 id="sectionTitle">Introduction</h1>
+      <div class="section-number"><span id="sectionIndex">01</span><span> / 06</span></div>
+    </section>
+
+    <section class="timer-card total">
+      <div class="card-top">
+        <div class="card-label">TEMPS TOTAL</div>
+        <div class="card-icon">◷</div>
+      </div>
+      <div class="time" id="totalTimer">10:00</div>
+      <div class="progress-track"><div class="progress-fill" id="totalProgress"></div></div>
+      <div class="timer-foot"><span>Chronomètre général</span><span>10:00</span></div>
+    </section>
+
+    <section class="timer-card section" id="sectionCard">
+      <div class="card-top">
+        <div class="card-label">TEMPS DE LA SECTION</div>
+        <div class="card-icon">◴</div>
+      </div>
+      <div class="time" id="sectionTimer">01:15</div>
+      <div class="progress-track"><div class="progress-fill" id="sectionProgress"></div></div>
+      <div class="timer-foot"><span id="sectionLabel">Introduction</span><span id="sectionDuration">01:15</span></div>
+    </section>
+
+    <div class="controls">
+      <button class="start-btn" id="startPause">▶ &nbsp; Démarrer</button>
+      <button class="next-btn" id="nextSection">Suivant &nbsp; →</button>
+      <button class="reset-btn" id="resetAll">↻ &nbsp; Réinitialiser l'oral</button>
+    </div>
+
+    <footer class="footer" id="status"><span class="running-dot"></span> PRÊT À COMMENCER</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
